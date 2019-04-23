@@ -52,55 +52,55 @@ This page details setting up the project, and the documentation required to cont
 
 # Introduction and Advantages
 
-The IBM Missing Maps project tries to use IBM Cloud & Watson API’s to create a web application, to input aerial photographs, and then identify habitations. To achieve that, we chose three tools: IBM Cloud for image recognition, Vue for front-end demonstration and JavaFX for an auxiliary tool helping train the classifier on IBM Cloud. The project is stable, accurate and easy to extend for further research which may be helpful to official [Missing Map](https://www.msf.org.uk/missing-maps-project)’s work.
+The IBM Missing Maps project aims to use IBM Cloud & Watson APIs to create a web applicationthat takes aerial photographs as input, and then identiies signs of habitation. To achieve this, we chose to usethree tools: IBM Cloud for image recognition, Vue.js for front-end demonstration and JavaFX for an auxiliary tool that helps when training the classifier on IBM Cloud. The project is stable, accurate and easy to extend for further research which may be helpful to official [Missing Map](https://www.msf.org.uk/missing-maps-project)’s work.
 
-We were required to use IBM cloud as part of the project, however there are several reasons for us to chose these tools:
+We were required to use IBM cloud as part of the project, however there are several good reasons for us to use these tools regardless:
 
 * IBM Cloud
 
     * Quickly and accurately tag, classify and train visual content using machine learning.
 
-    * For research use, we can create a Lite Plan (no charge) instance of the Visual Recognition service
+    * For research use, we can create a Lite Plan (no charge) instance of the Visual Recognition service.
 
-    * Put the training work on the cloud so that we won’t be bothered by lack of computer hardware
+    * Put the training work on the cloud so that we don't require extensive local storage or processing power.
 
 * Vue
 
     * Vue takes concepts from Angular and React and combines them into a lightweight framework.
 
-    * Vue offers a lot of things that make programming with Vue easier such as the code being easy to understand, being flexible, and having components – which are quite a powerful feature.
+    * Vue offers a lot of things that make programming with JavaScript easier, such as the code being easy to understand, flexible, and having components that are very powerful features.
 
     * Some of our group members have prior experience with it.
 
 * JavaFX
 
-    * The manual classifier is only used by developers, so we tried to minimize our workload and choose the tool that we are most familiar with.
+    * The manual classifier is only used by developers, so we tried to minimise our workload and choose the tool that we are most familiar with.
 
     * Java Virtual Machine brings incredible compatibility across platforms so our group members can use it in their own PC.
 
 # Deployment
 
-To make our app work, there are 2 things required: an IBM account with visual recognition service and the front-end things.
+To make our app work, there are 2 things required: an IBM account with a visual recognition service and the front-end services.
 
 ## Getting and configuring IBM account
 
 ### Create your IBM account
 
-If you already have had one, please skip to next part
+If you already have had one, please skip to next section.
 
 1. Go to [https://console.bluemix.net/](https://console.bluemix.net/) and choose to create a free account.
 
-2. Give it  required information
+2. Fill in the required information.
 
-3. Check your email to complete your registration
+3. Check your email to complete your registration.
 
 ### Create a Visual Recognition service
 
-1. Log in to BlueMix console [https://console.bluemix.net/](https://console.bluemix.net/) .
+1. Log in to BlueMix console [https://console.bluemix.net/](https://console.bluemix.net/).
 
-2. Accept the Account Privacy Terms if it is your first sign in.
+2. Accept the Account Privacy Terms upon first sign in.
 
-3. Click the ![catalogue](https://i.imgur.com/pLFJgaX.png) catalog on the toolbar on top.
+3. Click the catalog button ![catalogue](https://i.imgur.com/pLFJgaX.png) on the toolbar on top.
 
 4. Search for visual recognition.
 
@@ -110,11 +110,11 @@ If you already have had one, please skip to next part
 
 7. Choose to Create Model.
 
-8. Create a new project with any name and description you like.
+8. Create a new project, providing a name and description.
 
-9. Train a classifier (more details can be found in [Training Classifier part](#heading=h.3g52xwphkqvv) of this document). Click "Train Model" and wait for training.
+9. Train a classifier (more details can be found in the [Training Classifier part](#heading=h.3g52xwphkqvv) of this document). Click "Train Model" and wait for training.
 
-10. What you get from this part (will be used in the following document):
+10. From this section you will recieve two things that are needed in the following document:
 
     1. Your Visual Recognition service API key and URL (can be found in the "manage" tag of your service page)
 
@@ -122,9 +122,9 @@ If you already have had one, please skip to next part
 
 ## Deploying the front-end
 
-Although we are trying our best to make this document understandable, some background knowledge about [Vue](https://vuejs.org/), [Node.js](https://nodejs.org/en/docs/), [Linux web server](https://en.wikipedia.org/wiki/LAMP_(software_bundle)) may be helpful when going through the following instructions.
+Although we aim to make this document understandable with as little prior knowledge as possible, some background reading about [Vue](https://vuejs.org/), [Node.js](https://nodejs.org/en/docs/), [Linux web server](https://en.wikipedia.org/wiki/LAMP_(software_bundle)) may be helpful when working through the following instructions.
 
-Basically, our front-end is written in Vue can be fully built to static web pages. There are several ways to run it, which are talked about below. However, before deploying in any way, we need to do some configuration to some part of the code.
+Esentially, the front-end is written in Vue and can be fully built into static web pages. There are several ways to run it, which are discussed below. However, before deploying in any way, some configuration is necessary.
 
 ### Prepare the code
 
