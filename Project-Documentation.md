@@ -128,21 +128,21 @@ Esentially, the front-end is written in Vue and can be fully built into static w
 
 ### Prepare the code
 
-1. Make sure you have Node.js and npm on your environment.
+1. Ensure that you have Node.js and npm installed on your environment.
 
-Basically, run:
+If upon running the following commands version numbers are returned, then they are installed:
 
 <table>
   <tr>
-    <td>node -v
-npm -v</td>
+      <td>node -v</td>
+      <td>npm -v</td>
   </tr>
 </table>
 
 
-Also, see the [official document](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) for more details.
+See the [official documentation](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) for more details.
 
-2. Clone our git repository and go inside the web app folder
+2. Clone our git repository by running the following command and move to the the web app folder:
 
 <table>
   <tr>
@@ -152,13 +152,13 @@ cd ./NottsMissingMaps/front-end/nott-missing-map/</td>
 </table>
 
 
-3. Now you get access to all of our files related to the front-end Vue application.
+3. Now you get access to all of our files that relate to the front-end Vue application.
 
-4. Then configure the code: find the file src/config.json. and change the backEnd to your own back-end server url (You will get that after finishing [making a simple back-end](#heading=h.1nkxgprfahnp)).
+4. Configure the code: find the file src/config.json and change the backEnd to your own back-end server URL (This will be available after [making a simple back-end](#heading=h.1nkxgprfahnp)).
 
 ### Run the app locally
 
-See also our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/front-end/nott-missing-map#user-content-project-setup) in the repository.
+See our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/front-end/nott-missing-map#user-content-project-setup) in the repository.
 
 1. Set up the project:
 
@@ -169,7 +169,7 @@ See also our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/fr
 </table>
 
 
-2. Compiles and hot-reloads for development (serve the app locally)
+2. Compiles and hot-reloads for development in order to serve the app locally:
 
 <table>
   <tr>
@@ -178,7 +178,7 @@ See also our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/fr
 </table>
 
 
-3. Now you should see something like below in your CLI, which means you can view the app in your browser
+3. Now you should see something similar to the text below in your CLI, Meaning you can view the app in your browser:
 
 <table>
   <tr>
@@ -196,7 +196,7 @@ See also our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/fr
 
 ### Build the app locally
 
-See also our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/front-end/nott-missing-map#user-content-project-setup) in the repository.
+See our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/front-end/nott-missing-map#user-content-project-setup) in the repository.
 
 1. Set up the project:
 
@@ -207,7 +207,7 @@ See also our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/fr
 </table>
 
 
-2. Compiles and minifies for production(generated files in directory "dist")
+2. Compiles and minifies for production (generated files found in directory "dist")
 
 <table>
   <tr>
@@ -216,7 +216,7 @@ See also our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/fr
 </table>
 
 
-3. Now you should see something like below in your CLI. The built files are ready in "dist".
+3. Now you should see something similar to the text below in your CLI. The built files are ready in "dist".
 
 <table>
   <tr>
@@ -228,15 +228,15 @@ See also our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/fr
 
 ### Host it on IBM Cloud
 
-All we need is a server with a public folder to put things in dist ([Build the app locally](#heading=h.26f5etyak5lt)). In our cases, we use IBM’s SDK for Node.js™
+All we need is a server with a public folder to put things in dist ([Build the app locally](#heading=h.26f5etyak5lt)). In our case, we're using IBM’s SDK for Node.js™.
 
-1. Create an "SDK for Node.js™" service (or you can just created an Node-RED app according to the [first part of this tutorial](https://developer.ibm.com/tutorials/cl-rtchat-app/#1-create-your-node-red-application), which will contain an “SDK for Node.js™” service)
+1. Create an "SDK for Node.js™" service (or you can just create an Node-RED app according to the [first part of this tutorial](https://developer.ibm.com/tutorials/cl-rtchat-app/#1-create-your-node-red-application), which will contain an “SDK for Node.js™” service).
 
-2. Enable Continuous delivery so that we can easily control what’s in it
+2. Enable Continuous Delivery so we can easily control the content.
 
-3. Use the default setting in "Git Repos and Issue Tracking" and “Eclipse Orion Web IDE” and create API Key in “Delivery Pipeline”. Then create the Toolchain.
+3. Use the default setting in "Git Repos and Issue Tracking" and “Eclipse Orion Web IDE” and create API Key in “Delivery Pipeline”. Then create the toolchain.
 
-4. Access the Git Repo just created
+4. Access the Git Repo just created.
 
 5. Replace files in "public" with files in “dist”. You may create multiple commits for every single file or cloning to local and make a bigger commit.
 
@@ -652,7 +652,7 @@ This file is the configuration of our app which created by our own.
 
     * Currently,5 things are recorded:
 
-        * The url of our back-end server which can provide our API key together with other API querying arguments
+        * The URL of our back-end server which can provide our API key together with other API querying arguments
 
         * The number of segments the original input image will be slices into.
 
