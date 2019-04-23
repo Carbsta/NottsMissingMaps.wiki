@@ -1,6 +1,6 @@
 # MissingMaps - Software Documentation
 
-This page details setting up the project, and the documentation required to work on it.
+This page details setting up the project, and the documentation required to continue working on it.
 
 - [Introduction and Advantages](#introduction-and-advantages)
 - [Deployment](#deployment)
