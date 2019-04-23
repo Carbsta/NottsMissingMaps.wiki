@@ -8,7 +8,7 @@ This document will detail the deployment, advantages as well as usage and functi
 
 The IBM Missing Maps project tries to use IBM Cloud & Watson API’s to create a web application, to input aerial photographs, and then identify habitations. To achieve that, we chose three tools: IBM Cloud for image recognition, Vue for front-end demonstration and JavaFX for an auxiliary tool helping train the classifier on IBM Cloud. The project is stable, accurate and easy to extend for further research which may be helpful to official [Missing Map](https://www.msf.org.uk/missing-maps-project)’s work.
 
-There are several reasons for us to chose those tools:
+We were required to use IBM cloud as part of the project, however there are several reasons for us to chose these tools:
 
 * IBM Cloud
 
@@ -54,7 +54,7 @@ If you already have had one, please skip to next part
 
 2. Accept the Account Privacy Terms if it is your first sign in.
 
-3. Click the ![image alt text](image_0.png) catalog on the toolbar on top.
+3. Click the ![catalogue](https://i.imgur.com/pLFJgaX.png) catalog on the toolbar on top.
 
 4. Search for visual recognition.
 
@@ -206,19 +206,19 @@ We used a simple Node-Red back-end to provide IBM service API key as well as oth
 
 2. Create 2 http input tags. One for get and one for post so we can get feedback with bothe method.
 
-![image alt text](image_1.png)
+![node-red workflow](https://i.imgur.com/uqwPWDa.png)
 
 3. Link both of them with a function node. Then set msg.payload to whatever http response data you want. In our project, it should has the structure shown below. Don't forget to return the message at last. You should have required information if you completed [previous steps](#bookmark=id.3rbn8da28ufr). 
 
-![image alt text](image_2.png)
+![linking nodes](https://i.imgur.com/roXVgGy.png)
 
 4. Finish all of above by linking them to a http response node.
 
-![image alt text](image_3.png)
+![linking nodes](https://i.imgur.com/G0jMDxB.png)
 
 5. **Deploy** your nodes and you can now access "<your_node_red_web_url>/api" to get all of these data you just set.
 
-![image alt text](image_4.png)
+![deploying nodes](https://i.imgur.com/n6AaYdq.png)
 
 # Training Classifier
 
@@ -262,7 +262,7 @@ Patternnet was also really helpful as it had lots of categories but had more ima
 
  
 
-We also considered these sources, but they didn’t be used to train the classifier:
+We also considered these sources, but they weren't used to train the classifier:
 
 * Some static map images dataset. We try some static map images, but these images are much specific and much similar to each other. They are not suitable for training the classifier.  
 
@@ -316,11 +316,11 @@ Here we show how to make it work in IntelliJ:
 
 * Personally, the writer of this doc met a problem where IntelliJ shows syntax errors while the program could still run. That problem was solved by setting the "language level" to 9 and then setting it back.
 
-![image alt text](image_5.png)![image alt text](image_6.png)![image alt text](image_7.png)![image alt text](image_8.png)![image alt text](image_9.png)
+![import a project](https://i.imgur.com/E19dNE4.png)![set up the project structure](https://i.imgur.com/xOrxCPG.png)![configure these settings](https://i.imgur.com/ekCP45t.png)![choose a project compiler output](https://i.imgur.com/8IqKucR.png)![add a content root](https://i.imgur.com/oXo8vAp.png)
 
-![image alt text](image_10.png)![image alt text](image_11.png)
+![run it](https://i.imgur.com/3DcPwya.png)![main should be in the run list](https://i.imgur.com/KRV57b2.png)
 
-![image alt text](image_12.png)
+![You should see something like this](https://i.imgur.com/0EXUimM.png)
 
 ### Use the classifier
 
@@ -358,7 +358,7 @@ There are two platform on which the classifier can be trained: Watson Studio and
 
 ### Watson Studio
 
-![image alt text](image_13.png)
+![Creating a classifier with Watson Studio](https://i.imgur.com/LNklSaw.png)
 
 #### Advantages and Disadvantages of Training with Watson Studio
 
@@ -378,7 +378,7 @@ The benefits of Watson Studio are that the user can work with a simply drag-and-
 
 ### Node-RED
 
-![image alt text](image_14.png)
+![The Node-RED alternative](https://i.imgur.com/nlLvih7.png)
 
 #### Advantages and Disadvantages of Training with Node-RED
 
@@ -434,7 +434,7 @@ To deployed it to IBM cloud’s SDK for Node.js™ service, it should have been 
 
 1. Visit the Toolchain’s Delivery Pipeline, configure the build stage.
 
-![image alt text](image_15.png)
+![Setting up continuous delivery](https://i.imgur.com/xjzYIGq.png)
 
 2. In Jobs tag, select the Builder type to Shell Script and add the following build script:
 
