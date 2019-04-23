@@ -238,11 +238,11 @@ All we need is a server with a public folder to put things in dist ([Build the a
 
 4. Access the Git Repo just created.
 
-5. Replace files in "public" with files in “dist”. You may create multiple commits for every single file or cloning to local and make a bigger commit.
+5. Replace files in "public" with files in “dist”. You may create multiple commits for every single file or clone to local and make a bigger commit.
 
 6. Wait for several minutes to let it deploy automatically. You can check the progress in "Delivery Pipeline"
 
-7. After the stage passing, you can find the app available on the internet. In my case, the URL is https://missingmaptestnodeapp.eu-gb.mybluemix.net/. You should be able to get something similar.
+7. After the stage passes, you can find the app on the internet. In our case, the URL is https://missingmaptestnodeapp.eu-gb.mybluemix.net/. You should be able to get something similar.
 
 ### Make a simple back-end
 
