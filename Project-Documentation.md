@@ -188,7 +188,7 @@ See our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/front-e
   - Local:   http://localhost:8080
   - Network: unavailable
 
-  Note that the development build is not optimized.
+  Note that the development build is not optimised.
   To create a production build, run npm run build.</td>
   </tr>
 </table>
@@ -646,7 +646,7 @@ Our Vue app was created by [Vue CLI](https://cli.vuejs.org/) according to [these
 
 #### src/App.vue
 
-* About: This is the main part of the app. Every .vue file is [a single file Vue component](https://vuejs.org/v2/guide/single-file-components.html), while this one is the component for our whole web app. A.vue file consists of three parts: HTML style template, Javascript code as well as components scoped (if specified) style sheet.
+* About: This is the main part of the app. Every .vue file is [a single file Vue component](https://vuejs.org/v2/guide/single-file-components.html), while this one is the component for our whole web app. A .vue file consists of three parts: HTML style template, Javascript code and scoped (if specified) style sheet.
 
 * Implementation Notes:
 
@@ -654,77 +654,73 @@ Our Vue app was created by [Vue CLI](https://cli.vuejs.org/) according to [these
 
         * The layout of our app is specified in the template part of this .vue file. 
 
-        * The [documentation](https://vuetifyjs.com/en/framework/default-markup) about app layout when using Vuetify.
+        * [Here](https://vuetifyjs.com/en/framework/default-markup) is the documentation about app layout when using Vuetify.
 
-        * If you find some weird style class, probably you can check the documentation of [corresponding Vuetify UI component documentation](https://vuetifyjs.com/en/components/api-explorer), [Vuetify colors](https://vuetifyjs.com/en/framework/colors), [Vuetify theme](https://vuetifyjs.com/en/framework/theme), [Vuetify typography](https://vuetifyjs.com/en/framework/typography), [Vuetify display](https://vuetifyjs.com/en/framework/display), [Vuetify elevation](https://vuetifyjs.com/en/framework/elevation), [Vuetify spacing](https://vuetifyjs.com/en/framework/spacing), [Vuetify text alignment](https://vuetifyjs.com/en/framework/alignment).
+        * If you find an unfamiliar style class, you can check the documentation of [corresponding Vuetify UI component documentation](https://vuetifyjs.com/en/components/api-explorer), [Vuetify colors](https://vuetifyjs.com/en/framework/colors), [Vuetify theme](https://vuetifyjs.com/en/framework/theme), [Vuetify typography](https://vuetifyjs.com/en/framework/typography), [Vuetify display](https://vuetifyjs.com/en/framework/display), [Vuetify elevation](https://vuetifyjs.com/en/framework/elevation), [Vuetify spacing](https://vuetifyjs.com/en/framework/spacing), [Vuetify text alignment](https://vuetifyjs.com/en/framework/alignment).
 
     * The Javascript part:
 
         * Data fields used:
 
-            * uploadingPage: a binary value indicating the current page showing -- true for uploading page and false for the report page
+            * uploadingPage: A binary value indicating the current page showing 'true' for uploading page and 'false' for the report page.
 
-            * imgs: an array of data used in preview cards and report cards.
+            * imgs: An array of data used in preview cards and report cards.
 
-            * alert: if there is an alert message
+            * alert: Shows if there is an alert message.
 
-            * alertMsg: the alert message content
+            * alertMsg: Contains the content of the alert message.
 
-            * uploading: if the app is querying the classifier (trying to change from the  uploading page to the report page)
+            * uploading: Shows if the app is querying the classifier (trying to change from the  uploading page to the report page).
 
-            * zipping: if the app is zipping the result images
+            * zipping: Shows if the app is zipping the result images.
 
-            * previewImg: control the information for [ImgPreview](#heading=h.cuy5nbkzb0q2) used in the report page
+            * previewImg: Controls the information for [ImgPreview](#heading=h.cuy5nbkzb0q2) used in the report page.
 
-            * progress: the progress of generating the result. progress.data is the actual progress. progress.max is the maximum value can be achieved, which is set when starting generating the result.
+            * progress: The progress of the result generation process. progress.data is the actual progress. progress.max is the maximum value can be achieved, which is set upon starting generation of the result.
 
-        * There is an customized option called sliceNum which have x and y property representing the number of slices in the corresponding axes. See [why](https://stackoverflow.com/a/45566350/9817693) we did that.
+        * There is an customised option called sliceNum which has an x and y property, representing the number of slices in the corresponding axis. See [why](https://stackoverflow.com/a/45566350/9817693) we did that.
 
-        * The methods should all be with comments in the code
+        * The methods should all be commented in the code.
 
     * The style sheet part:
 
-        * Those classes with "xs" in class name are used in [extra small](https://vuetifyjs.com/en/framework/breakpoints) conditions.
+        * Classes with "xs" in their name are used in [extra small](https://vuetifyjs.com/en/framework/breakpoints) conditions.
 
-        * We set the progress circular’s transition to none as we only have a flash to update the screen when doing image processing (slicing). There are more details in [src/functions/upload.js](#heading=h.3ipoc6i19jpp).
+        * We set the progress circular’s transition to none as we only have a short time to update the screen when doing image processing (slicing). There are more details in [src/functions/upload.js](#heading=h.3ipoc6i19jpp).
 
 #### src/components/DragDropBox.vue
 
 This is a .vue file of our project. You may find some general descriptions about .vue  fiel in the [src/App.vue part](#heading=h.r38t26g3jsi3) of this document.
 
-* About:
-
-This is a drag-drop box component of our app used for image uploading. References used when we built this component: [1](https://serversideup.net/drag-and-drop-file-uploads-with-vuejs-and-axios/), [2](https://css-tricks.com/drag-and-drop-file-uploading/).
+* About: This is a drag-drop box component of our app used for image uploading. References used when we built this component: [1](https://serversideup.net/drag-and-drop-file-uploads-with-vuejs-and-axios/), [2](https://css-tricks.com/drag-and-drop-file-uploading/).
 
 * Implementation Notes:
 
     * The component takes two props: files and alert.
 
-        * files: the array used to store all images files. It will be modified when the component getting new files
+        * files: The array used to store all image files. It will be modified when the component gets new files.
 
-        * alert: a call back function passed in which will be called with error messages as it’s first arguments when the drag-drop box component want to raise an error message.
+        * alert: A call back function passed in which will be called with error messages as its first arguments, when the drag-drop box component wants to raise an error message.
 
-    * The methods should all be with comments in the code
+    * The methods should all be commented in the code.
 
 #### src/components/ImgPreview.vue
 
 This is a .vue file of our project. You may find some general descriptions about .vue  fiel in the [src/App.vue part](#heading=h.r38t26g3jsi3) of this document.
 
-* About:
-
-This file is for the image preview component on the report page. It is based on the [image-comparison](https://www.npmjs.com/package/image-comparison) package. Actually, it just renders the image comparison part, while the outer popup window is rendered and controlled by the [VDialog](https://vuetifyjs.com/en/components/dialogs) in [App.vue](#heading=h.r38t26g3jsi3).
+* About: This file is for the image preview component on the report page. It is based on the [image-comparison](https://www.npmjs.com/package/image-comparison) package. It renders the image comparison part, while the outer popup window is rendered and controlled by the [VDialog](https://vuetifyjs.com/en/components/dialogs) in [App.vue](#heading=h.r38t26g3jsi3).
 
 * Implementation Notes:
 
-Its prop reportCard takes an Vue component instance of [ReportCard](#heading=h.22mmij7yvbtn).
+    * Its prop reportCard takes an Vue component instance of [ReportCard](#heading=h.22mmij7yvbtn).
 
-Most of the things are done in the mounted [lifecycle hook](https://vuejs.org/v2/guide/instance.html#Instance-Lifecycle-Hooks). Briefly speaking, a temporary img DOM element is created and draw to the canvas on the screen, following by the instantiation of ImageComparison.
+    * Most of the things are done in the mounted [lifecycle hook](https://vuejs.org/v2/guide/instance.html#Instance-Lifecycle-Hooks). Briefly speaking, a temporary 'img' DOM element is created and drawn on the canvas on the screen, followed by the instantiation of ImageComparison.
 
 #### src/components/PreviewCard.vue
 
-This is a .vue file of our project. You may find some general descriptions about .vue  fiel in the [src/App.vue part](#heading=h.r38t26g3jsi3) of this document.
+This is a .vue file of our project. You may find some general descriptions about .vue file in the [src/App.vue part](#heading=h.r38t26g3jsi3) of this document.
 
-* About: The preview cards appear on uploading page, showing the pictures in memory which are ready to upload and classify.
+* About: The preview cards appear on the uploading page, showing the images that are stored in memory and ready to be uploaded and classified.
 
 * Implementation Notes:
 
@@ -736,7 +732,7 @@ This is a .vue file of our project. You may find some general descriptions about
 
 This is a .vue file of our project. You may find some general descriptions about .vue  fiel in the [src/App.vue part](#heading=h.r38t26g3jsi3) of this document.
 
-* About: The report cards appear on the result/report page, showing the pictures in comparison with them with masks of confidence levels. In addition, it has a expand button to show the detailed report of the image.
+* About: The report cards appear on the results page, showing the images in comparison with a masked version that displays habitation confidence levels. In addition, it has a expand button to show a more detailed report of the image.
 
 * Implementation Notes:
 
@@ -744,7 +740,7 @@ This is a .vue file of our project. You may find some general descriptions about
 
     * There is a method called reportInfo which specifies how the result data from classifier will be interpreted. 
 
-    * The asyncComputed property resultBlob gives the [Blob](https://developer.mozilla.org/en-US/docs/Web/API/Blob) data of the current image with confidence level mask. It will be used for the app to perform bulk downloading.
+    * The asyncComputed property resultBlob gives the [Blob](https://developer.mozilla.org/en-US/docs/Web/API/Blob) data of the current image with confidence level mask. It will be used by the app to perform bulk downloading.
 
 #### src/functions/upload.js
 
@@ -752,31 +748,31 @@ This is a .vue file of our project. You may find some general descriptions about
 
 * Implementation Notes:
 
-    * It does two things in order with the help of [Promise API](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Promise).
+    * It does two things with the help of [Promise API](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Promise).
 
-1. Use the [jimp](https://www.npmjs.com/package/jimp) to slice the image to pieces. As this take is CPU bound and browsers freeze the when doing this, we used a [weird way(the solution we use is at the end of this linked page)](https://github.com/vuejs/vue/issues/9200) to walk around. The tradeoff is that we have to disable the fantastic transition of our progress circular, which is mentioned in [app.vue doc](#heading=h.r38t26g3jsi3).
+        1. Use [jimp](https://www.npmjs.com/package/jimp) to slice the image to pieces. As this take is CPU bound and browsers freeze when doing this, we used a [strange method (the solution we use is at the end of this linked page)](https://github.com/vuejs/vue/issues/9200) to work around the issue. The tradeoff is that we have to disable the fantastic transition of our circular progress bar, which is mentioned in [app.vue doc](#heading=h.r38t26g3jsi3).
 
-2. Then we used [jszip](https://stuk.github.io/jszip/) to generate zip files of chunks of images (size 20 max) to reduce future API call 20 times. 
+        2. Then we used [jszip](https://stuk.github.io/jszip/) to generate zip files of chunks of images (with a max size of 20) to reduce future API calls. 
 
-3. Then we query our back-end server to get IBM’s image recognition API and then query IBM service with that, which is a bad practice but we just have to do this. This is mentioned in [config.json doc](#heading=h.dl23j3ia64z).
+        3. Then we query our back-end server to access IBM’s visual recognition API and then query IBM service with the zip file. This is mentioned in [config.json doc](#heading=h.dl23j3ia64z).
 
     * The function exported by this file will return an array of slightly processed (.classifiers[0]) results from IBM image recognition service asynchronously. (using Promise API)
 
 #### src/functions/drawCanvas.js
 
-* About: a function which draws an image with a mask of given confidence to given canvas
+* About: A function which draws an image with a mask of given confidence to given canvas.
 
 * Implementation Notes:
 
     * Its params:
 
-        * canvas: the canvas DOM element to draw on
+        * canvas: The canvas DOM element to draw on.
 
-        * img: the img DOM element which is the base of drawing
+        * img: The img DOM element which is the base of the drawing.
 
-        * sliceNum: define how many slices will be divides to in x / y axis
+        * sliceNum: Defines how many slices will be divided for x / y axes.
 
-        * confidence: a function return confidence between 0 to 1
+        * confidence: A function that return a confidence value between 0 and 1.
 
     * Canvas drawing [reference](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_usage#A_simple_example)
 
@@ -786,8 +782,8 @@ Base directory: /manual-classifier/src/grp25/captcha
 
 #### Overview
 
-It is a simple JavaFX application for preprocessing image databases before them being passed to the IBM classifier for training. Find more details about this app in [Processing With a Manual Classifier part](#heading=h.enysc8vadros) of this document.
+This is a simple JavaFX application for pre-processing image databases before they are passed to the IBM classifier for training. Find more details about this app in [Processing With a Manual Classifier part](#heading=h.enysc8vadros) of this document.
 
 Descriptions of each single files are provided by [Javadoc](https://Carbsta.github.io/NottsMissingMaps/manual-classifier/javadoc).
 
-(Last Modification: April 22)
+(Last Modification: 24th April 2019)
