@@ -714,9 +714,9 @@ This is a .vue file of our project. You may find some general descriptions about
 
 * Implementation Notes:
 
-    * Its prop reportCard takes an Vue component instance of [ReportCard](#heading=h.22mmij7yvbtn).
+    * Its prop reportCard takes an Vue component instance of [ReportCard](#heading=h.22mmij7yvbtn). The prop alwaysBottom avoids showing the tooltip on top of the mouse when pointing to lower segments. maxHeight indicates the max height of the two comparing images.
 
-    * Most of the things are done in the mounted [lifecycle hook](https://vuejs.org/v2/guide/instance.html#Instance-Lifecycle-Hooks). Briefly speaking, a temporary 'img' DOM element is created and drawn on the canvas on the screen, followed by the instantiation of ImageComparison.
+    * Most of the logic is in in the mounted [lifecycle hook](https://vuejs.org/v2/guide/instance.html#Instance-Lifecycle-Hooks). Briefly speaking, a temporary 'img' DOM element is created and drawn on the canvas on the screen, followed by the instantiation of ImageComparison.
 
 #### src/components/PreviewCard.vue
 
@@ -738,11 +738,12 @@ This is a .vue file of our project. You may find some general descriptions about
 
 * Implementation Notes:
 
-    * It has the same props as that of [Preview Card](#heading=h.7ztzae3xkbhm) together with an additional one called previewImg, which is just the one with the same name in [App.vue](#heading=h.r38t26g3jsi3).
+    * It has the same props as that of [Preview Card](#heading=h.7ztzae3xkbhm) together with an additional one called previewImg, which is just the one with the same name in [App.vue](#heading=h.r38t26g3jsi3). It will be modified to inform App to show the preview window of the current card’s image.
 
-    * There is a method called reportInfo which specifies how the result data from classifier will be interpreted. 
 
-    * The asyncComputed property resultBlob gives the [Blob](https://developer.mozilla.org/en-US/docs/Web/API/Blob) data of the current image with confidence level mask. It will be used by the app to perform bulk downloading.
+    * There is a computed property called reportTree which specifies how the resulting data from classifier will be interpreted. 
+
+    * The asyncComputed property resultBlob gives the [Blob](https://developer.mozilla.org/en-US/docs/Web/API/Blob) data of the current image with confidence level mask together with the report in two different formats. It will be used by the app to perform bulk downloading. It will be used in both download buttons in report cards and the global “download all" button underneath.
 
 #### src/functions/upload.js
 
@@ -752,7 +753,7 @@ This is a .vue file of our project. You may find some general descriptions about
 
     * It does two things with the help of [Promise API](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Promise).
 
-        1. Use [jimp](https://www.npmjs.com/package/jimp) to slice the image to pieces. As this take is CPU bound and browsers freeze when doing this, we used a [strange method (the solution we use is at the end of this linked page)](https://github.com/vuejs/vue/issues/9200) to work around the issue. The tradeoff is that we have to disable the fantastic transition of our circular progress bar, which is mentioned in [app.vue doc](#heading=h.r38t26g3jsi3).
+        1. Uses [jimp](https://www.npmjs.com/package/jimp) to slice the image to pieces. As this take is CPU bound and browsers freeze when doing this, we used a [strange method (the solution we use is at the end of this linked page)](https://github.com/vuejs/vue/issues/9200) to work around the issue. The tradeoff is that we have to disable the fantastic transition of our circular progress bar, which is mentioned in [app.vue doc](#heading=h.r38t26g3jsi3).
 
         2. Then we used [jszip](https://stuk.github.io/jszip/) to generate zip files of chunks of images (with a max size of 20) to reduce future API calls. 
 
