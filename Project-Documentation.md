@@ -246,23 +246,23 @@ All we need is a server with a public folder to put things in dist ([Build the a
 
 ### Make a simple back-end
 
-We used a simple Node-Red back-end to provide IBM service API key as well as other querying arguments for the [front-end](#heading=h.qvbgeiq3verx). The steps of building such a simple back-end are shown below:
+We used a simple Node-Red back-end to provide the IBM service API key to the website, as well as other querying arguments for the [front-end](#heading=h.qvbgeiq3verx). The steps of building this back-end are shown below:
 
 1. Create you Node-RED server on IBM according to the [first part of this tutorial](https://developer.ibm.com/tutorials/cl-rtchat-app/#1-create-your-node-red-application).
 
-2. Create 2 http input tags. One for get and one for post so we can get feedback with bothe method.
+2. Add 2 http input tags. One for get and one for post so we can obtain feedback with both methods.
 
 ![node-red workflow](https://i.imgur.com/uqwPWDa.png)
 
-3. Link both of them with a function node. Then set msg.payload to whatever http response data you want. In our project, it should has the structure shown below. Don't forget to return the message at last. You should have required information if you completed [previous steps](#bookmark=id.3rbn8da28ufr). 
+3. Link both of them with a function node. Then set msg.payload to whatever http response data you want. In our project, it should has the structure shown below. Don't forget to return the message at the end. The required information can be obtained from the [previous steps](#bookmark=id.3rbn8da28ufr). 
 
 ![linking nodes](https://i.imgur.com/roXVgGy.png)
 
-4. Finish all of above by linking them to a http response node.
+4. Finish all of above by linking the function node to a new http response node.
 
 ![linking nodes](https://i.imgur.com/G0jMDxB.png)
 
-5. **Deploy** your nodes and you can now access "<your_node_red_web_url>/api" to get all of these data you just set.
+5. **Deploy** your nodes and you can now access "<your_node_red_web_url>/api" to view all of these data you just set.
 
 ![deploying nodes](https://i.imgur.com/n6AaYdq.png)
 
@@ -270,19 +270,19 @@ We used a simple Node-Red back-end to provide IBM service API key as well as oth
 
 ## Preparing Data
 
-When looking for a dataset that can be used to train an AI, you aren't going to find the perfect dataset to suit your needs unless you create your own. Although, you will find many useful ones. Looking online for datasets seems like the easiest option, as you are using someone else's time and effort. But you are going to want to find multiple sets to make sure that not only you cover all basis, but to make sure that the AI doesn’t become the basis. Through my research, I found some that were pre-classified and some that were just a folder of images. Pre-classified images were really useful as they were segmented as well, so it was just the area you would want and there was little work needed from me. Trying to find a dataset with a lower spatial resolution will make the images better quality e.g a 0.30m spatial resolution means that each pixel is equivalent to 30 cm on the ground.
+When looking for a dataset that can be used to train an AI, it is difficult to find the perfect dataset to suit your needs unless you create your own, although there are still many useful ones available. Looking online for datasets seems like the easiest option, as many organisations have already done the work. Ideally, search for multiple sets to make sure that you cover all basis. Whilst some datasets come pre-classified, others are just a folder of images. Pre-classified datasets were very useful as they were segmented already so they focused on the specific area we wanted. Finding a dataset with a lower spatial resolution will make the images better quality e.g a 0.30m spatial resolution means that each pixel is equivalent to 30 cm on the ground.
 
  
 
-Creating your own dataset make sense as you get to choose what is part of the set. So this allows you to get the images that will make the perfect dataset. However, this is not the case, unless you spend the hundreds of man-hours individually screenshotting the areas of google earth you want, as you are going to want a few thousand to just train the AI let alone validate it. There are programs out there which will do the hard work for you, but these are not perfect. The main problem is that they capture random part from all over the globe, meaning that as the world is 70% water 7/10 images are going to be useless(after the first few oceans to train the AI on). Also, once you have the satellite captures, you will then have to manually sort each image into potentially different categories.
+Creating your own dataset is also a good idea as you get to curate the data exactly to your needs. However, his requires you to spend many hours individually screenshotting sutible areas of Google Eath, as a minimum of 2000 images are required to train the AI, let alone validate it. There are programs out there which will take random satellite screenshots for you, but these are also not ideal. The main problem is that they capture random images from all over the globe, meaning that as the world is 70% water 7/10 images are going to be useless. Also, you will then have to manually sort each image into different categories.
 
  
 
-The file format of the data set will also matter. For this project, as we used IBM's Watson, it needed to be in the png or jpg image format. Most of the datasets I came across were either tif or binary. Tif is useful as it is a lossless file format so it will have the best quality. But it will need to be converted before it can be run through a classifier. The other format was binary, so it was a file with an array of 1’s and 0’s. This was done so that programs like Matlab could rebuild them into images and in doing so it saves a lot of space. But unfortunately, Watson cannot handle data in that format, so I had to find datasets that were in an image format.
+The file format of the data set will also matter. For this project, as we used IBM Watson's visual recognition service, training images must be png or jpg image formats. Many datasets are stored as Tif or binary. Tif is useful as it is a lossless file format so it will have the best quality, but must be converted before it can be run through a classifier. The other format was binary, so it was a file with an array of 1s and 0s. This was done so that programs like Matlab could rebuild them into image. Again, Watson cannot handle this format.
 
  
 
-Trying to find a data set isn’t too difficult, but when I started out looking for one our original intention was to find one broken down into inhabited and uninhabited images. But I quickly found out that this was too much to as for. This is because people would pay to have specialised datasets. This was one of the problems I occurred, many potential datasets were behind paywalls, mainly the ones on AWS servers. There were a few websites like Open Street Maps that will allow you to download the map data. But obviously, it is not in image format. However, I found that on kaggle.com companies offer cash rewards to people who can train an AI to a certain accuracy using their datasets. This meant that they were free to use and download.
+Trying to find a data set is not too difficult, but upon starting out search, our original intention was to find one broken down into inhabited and uninhabited images. Unfortunately, we did not manage to find such a dataset, likely because because people will pay to have these specialised datasets made. Many potential datasets were behind paywalls, particularly the ones on AWS servers. There were a few websites like Open Street Maps that will allow you to download the map data but this is not in an image format. However, I found that on kaggle.com companies offer cash rewards to people who can train an AI to a certain accuracy using their datasets. This meant that they were free to use and download.
 
  
 
@@ -290,7 +290,7 @@ We used aerial images data from various sources, including:
 
 * Winsdaton
 
-* UCMerced_LandUse[ http://weegee.vision.ucmerced.edu/datasets/landuse.html](http://weegee.vision.ucmerced.edu/datasets/landuse.html)
+* UCMerced_LandUse: [http://weegee.vision.ucmerced.edu/datasets/landuse.html](http://weegee.vision.ucmerced.edu/datasets/landuse.html)
 
 * Patternnet
 
@@ -310,21 +310,21 @@ Patternnet was also really helpful as it had lots of categories but had more ima
 
 We also considered these sources, but they weren't used to train the classifier:
 
-* Some static map images dataset. We try some static map images, but these images are much specific and much similar to each other. They are not suitable for training the classifier.  
+* Some static map image datasets are highly specific and contain images that are incredibly similar to each other, meaning they are not suitable for training the classifier.  
 
-Some of the reason we wouldn’t use a data set is that it might be from a different angle. All the previous datasets use were from a clear top-down view. With the images being from a different angle it did mean that they were closer to the ground so if it was more aerial photography rather than satellite imagery.
-
- 
-
-Another one was cloud coverage. If we had used images that contained cloud coverage to training the AI it could completely change the outcome. The user is unlikely to feed an image with clouds in.
+* Some datasets contained images that were not from a top-down angle, meaning they were more like aerial photography than satellite imagery.
 
  
 
-Also, some data sets that weren’t pre segmented we not used as they would have required a lot more work on our end and with the chance of miss matched results with other data sets, leading to a confliction when training. 
+* Some datasets contained images with cloud coverage. If we had used images these images to train the classifier it could completely skew the outcome. The user is unlikely to input an image with clouds in.
+
+ 
+
+* Some data sets were not pre-segmented so would have required a lot more work on our end. There was also the chance of miss matched results with other data sets, leading to conflicts when training. 
 
 ## Processing With a Manual Classifier
 
-To mark every slice of our source images data, we built a  cheap Google Captcha style classifier. Here are the instructions for it. You can also find similar information in our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/manual-classifier) for this part in GitHub
+To mark every slice of our source images data, we built a simple Google Captcha style classifier. Here are the instructions for it. You can also find similar information in our [README](https://github.com/Carbsta/NottsMissingMaps/tree/master/manual-classifier).
 
 ### To build and run
 
@@ -334,33 +334,31 @@ We are using:
 
 * Java 10
 
-However, only source files are kept in this repository. In this way, all IDE should be able to run these code as long as using Java 10.
+Only source files are kept in this repository, meaning that all IDEs should be able to run this code as long as they are using Java 10.
 
 Here we show how to make it work in IntelliJ:
 
-* Open project in IntelliJ welcome window
+1. Open project in IntelliJ welcome window.
 
-* Choose the "manual-classifier" directory
+2. Choose the "manual-classifier" directory.
 
-* File in the top toolbar
+3. Select "File" in the top toolbar.
 
-* Choose Project Structure
+4. Choose "Project Structure".
 
-* Set SDK and language level to Java10 
+5. Set SDK and language level to Java10.
 
-* Create an output target
+6. Create an output target location.
 
-* Mark "src" as Sources 
+7. Mark "src" as Sources.
 
-* Mark "out" as Excluded 
+8. Mark "out" as Excluded.
 
-* Click OK 
+9. Click OK.
 
-* Run 
+10 Run.
 
-* Enjoy :)
-
-* Personally, the writer of this doc met a problem where IntelliJ shows syntax errors while the program could still run. That problem was solved by setting the "language level" to 9 and then setting it back.
+Personally, the writer of this doc met a problem where IntelliJ shows syntax errors while the program could still run. That problem was solved by setting the "language level" to 9 and then setting it back.
 
 ![import a project](https://i.imgur.com/E19dNE4.png)![set up the project structure](https://i.imgur.com/xOrxCPG.png)![configure these settings](https://i.imgur.com/ekCP45t.png)![choose a project compiler output](https://i.imgur.com/8IqKucR.png)![add a content root](https://i.imgur.com/oXo8vAp.png)
 
@@ -370,31 +368,31 @@ Here we show how to make it work in IntelliJ:
 
 ### Use the classifier
 
-1. We recommend using a window size of more than 720p. Otherwise, you may meet unexpected problems
+1. We recommend using a window size of more than 720p. Otherwise, you may run into unexpected problems
 
-2. Choose the source folder, which contains pictures to classify. Currently, only png files are tested to be supported, but in theory, all image format supported by Java should be fine.
+2. Choose a source folder that contains pictures to classify. Currently, only png files are tested to be supported, but in theory, all image format supported by Java should be fine.
 
-3. Choose the target folder. You can set it to anywhere, even the same as source folder.
+3. Choose the target folder. You can set it to any location - even the source folder.
 
-4. Configure the "X slices" and "Y slices". For example, if X is set to 4 and Y is set to 6, your images will be cut into 4 * 6 slices.
+4. Configure the "X slices" and "Y slices". For example, if X is set to 4 and Y is set to 6, images will be cut into 4 * 6 slices.
 
-5. Flatten source functionality is not currently implemented. Noting will happens if you change it. The program will just read image files in the source folder, ignoring all other things including subfolders, if there is any.
+5. Flatten source functionality is not currently implemented. Nothing will happens if you change it. The program will just read image files in the source folder, ignoring all other things including subfolders, if there are any.
 
-6. Toggle the "Put result from different images in different dir" button if you need.
+6. Toggle the "Put result from different images in different dir" button if needed.
 
-7. if you just want to segment images without tagging:
+7. If you just want to segment images without tagging:
 
     1. Click the "Just Segment" button to perform the task. The program will automatically exit after finished.
 
-8. Else:
+8. Otherwise:
 
-    2. Click "start" / "start with all hab" to start classifying.
+    1. Click "start" / "start with all hab" to start classifying.
 
-    3. When classifying, all patches are originally set to NON_HABITABLE (or HABITABLE if you clicked "start with all hab"), which are marked with BLUE border. You can click them to change them to GREEN, which stands for HABITABLE. Also, you can click the "set all hab" and "set all non-hab" to set all of the tails in the current image to be habitable/non-habitable.
+    2. When classifying, all patches are originally set to UNINHABITED (or HABITABLE if you clicked "start with all hab") and marked with a BLUE border. You can click on segements them to to label them as INHABITED, making the border GREEN. Also, you can click the "set all hab" and "set all non-hab" to set all of the segments in the current image to be habitable/non-habitable.
 
-    4. After finished, click the "End Classification" button and the program will generate the output and then exit.
+    3. Once finished, click the "End Classification" button and the program will generate the output and exit.
 
-9. The result will be put in "output" dir below the source folder specified. If there is a dir called "output", the result will be put into "output_1" or "output_2" and so on.
+9. The result will be put into the "output" directory specified. If there is a directory called "output", the result will be put into "output_1" or "output_2" and so on.
 
 ## Training the Classifier
 
