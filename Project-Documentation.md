@@ -396,7 +396,7 @@ Personally, the writer of this doc met a problem where IntelliJ shows syntax err
 
 ## Training the Classifier
 
-Images were selected from large datasets of satellite images. If using a binary classifier, which simply determines if an image is inhabited or uninhabited, the manual captcha style tool can be used to segment images into these two categories, to be fed into the classifier. However, when using a more complex classifier that tags different categories of land (e.g. desert, forest, etc), pre-sorted datasets should be used.
+Images were selected from large datasets of satellite images. If using a binary classifier, which simply determines if an image is inhabited or uninhabited, the manual captcha style tool can be used to segment images into these two categories to be fed into the classifier. However, when using a more complex classifier that tags different categories of land (e.g. desert, forest, etc), pre-sorted datasets should be used.
 
 There are two platform on which the classifier can be trained: Watson Studio and Node-RED:
 
@@ -406,7 +406,7 @@ There are two platform on which the classifier can be trained: Watson Studio and
 
 #### Advantages and Disadvantages of Training with Watson Studio
 
-The benefits of Watson Studio are that the user can work with a simply drag-and-drop interface and view the classifier graphically. Unfortunately, the images must be uploaded from the user’s computer which can be inconvenient considering the file sizes of large datasets.
+The benefits of Watson Studio are that the user can work with a simple drag-and-drop interface and view the classifier graphically. Unfortunately, the images must be uploaded from the user’s computer which can be inconvenient considering the file sizes of large datasets.
 
 #### How to train with Watson Studio
 
@@ -448,7 +448,7 @@ Detailed comments and descriptions about our code.
 
 To help future developers, who want to take our project forward, get a deeper understanding of our work, we’d like to introduce some code conventions we used here:
 
-* For JavaScript, generally, we are following [the style guide from Airbnb](https://github.com/airbnb/javascript), which is ensured by the [ESLint](https://eslint.org/) configure.
+* For JavaScript, generally, we are following [the style guide from Airbnb](https://github.com/airbnb/javascript), which complies with the [ESLint](https://eslint.org/) rules.
 
 * For Java:
 
@@ -472,15 +472,15 @@ To help future developers, who want to take our project forward, get a deeper un
 
 #### Overview
 
-This subdirectory is cloned from [node-red-bluemix-starter](https://github.com/ibmets/node-red-bluemix-starter) can be deployed to IBM cloud. Some configure files are listed below. **For those files not mentioned, they should probably not be changed and there is no reason to do so.**
+This subdirectory is cloned from [node-red-bluemix-starter](https://github.com/ibmets/node-red-bluemix-starter) and can be deployed to IBM cloud. Some configuration files are listed below. **Any files not mentioned should probably not be changed and there is no reason to do so.**
 
-To deployed it to IBM cloud’s SDK for Node.js™ service, it should have been put in the repository’s root. We put these files in nodeRed subdirectory for clearness. In this way, there are some extra things required to make it work:
+To deploy it to IBM cloud’s SDK for Node.js™ service, it should have been put in the repository’s root. We put these files in nodeRed subdirectory for clarity. Some extra steps are required to make it work:
 
-1. Visit the Toolchain’s Delivery Pipeline, configure the build stage.
+1. Visit the Toolchain’s Delivery Pipeline and configure the build stage.
 
 ![Setting up continuous delivery](https://i.imgur.com/xjzYIGq.png)
 
-2. In Jobs tag, select the Builder type to Shell Script and add the following build script:
+2. In Jobs tag, select the Builder type as Shell Script and add the following build script:
 
 <table>
   <tr>
@@ -497,7 +497,7 @@ cd ../..
 cp -a ./front-end/nott-missing- map/dist/* ./public/
 rm -r ./front-end
 
-# show the output
+# Show the output
 ls ${ARCHIVE_DIR} </td>
   </tr>
 </table>
@@ -505,25 +505,21 @@ ls ${ARCHIVE_DIR} </td>
 
 #### manifest.yml
 
-* Purpose:
-
-Some sittings about IBM cloud services
+* Purpose: Some sittings about IBM cloud services
 
 * Some Notes:
 
-* memory: the run time memory of the Node.js instance, 512M should be enough
+    * Memory: The run time memory of the Node.js instance (512Mb) should be enough.
 
-* service: the name of Cloudent service that gets created
+    * Service: The name of Cloudent service that gets created.
 
 #### bluemix-settings.js
 
-* Purpose:
-
-The setting of Node-Red app, playing the same role as the settings.js file in normal Node-Red app. Here is the link for [Node-RED configuration](https://nodered.org/docs/configuration).
+* Purpose: The setting of Node-Red app, which plays the same role as the settings.js file in normal Node-Red app. Here is the link for [Node-RED configuration](https://nodered.org/docs/configuration).
 
 * Some Notes:
 
-    * Function Nodes - a collection of objects to attach to the global function context. For example,
+    * Function Nodes: A collection of objects to attach to the global function context. For example,
 
 <table>
   <tr>
@@ -564,37 +560,35 @@ can be accessed in a function node as:
 
 #### package.json
 
-* Purpose:
+* Purpose: Add the packaged used in the Node-RED app.
 
-Add the packaged used in the Node-RED app.
+* Some Notes: 
 
-* Some Notes:
+    *Most of these packages are kept there for historical reasons and are mostly not used now! Their details can be found on their respective NPM pages. You can freely add new packages if needed.
 
-Most of these packages are kept there for historical reasons -- they are mostly not used now! Their details can be found on their npm page. You can freely add new packages if needed.
+    * Packages currently added:
 
-Packages currently added:
+        * node-red-contrib-file-buffer: Node-RED node which can change a file to a buffer;
 
-node-red-contrib-file-buffer: Node-RED node which can change the file to buffer;
+        * node-red-contrib-http-multipart: Node-RED node which can accept HTTP multipart request;
 
-node-red-contrib-http-multipart: Node-RED node which can accept HTTP multipart request;
+        * node-red-contrib-pythonshell: Node-RED node which can run Python script (but we haven't found a way to use pip, so is not so useful);
 
-node-red-contrib-pythonshell: Node-RED node which can run Python script (but we haven't found a way to use pip, so it is not so useful);
+        * node-red-node-dropbox: Enable Dropbox node, which can be used for classifier training;
 
-node-red-node-dropbox: Enable Dropbox node, which was used for classifier training;
+        * node-red-contrib-cos: Add Node-RED node of IBM Cloud Object Storage, which can be used for classifier training;
 
-node-red-contrib-cos: Add Node-RED node of IBM Cloud Object Storage;
+        * image-to-slices: Slice images to segments. Needs to be involved in [the setting file](#heading=h.umpkudh86lbp).
 
-image-to-slices: Slice images to patches. Need to be involved in [the setting file](#heading=h.umpkudh86lbp).
+        * canvas: The canvas package used in image-to-slices. Needs to be involved in [the setting file](#heading=h.umpkudh86lbp).
 
-canvas: The canvas package used in image-to-slices.Need to be involved in [the setting file](#heading=h.umpkudh86lbp).
+        * datauri: Generate Data URI from local files. Needs to be involved in [the setting file](#heading=h.umpkudh86lbp).
 
-datauri: Generate Data URI from local files. Need to be involved in [the setting file](#heading=h.umpkudh86lbp).
+        * image-size: Get image file dimensions. Needs to be involved in [the setting file](#heading=h.umpkudh86lbp).
 
-image-size: Get image file dimensions. Need to be involved in [the setting file](#heading=h.umpkudh86lbp).
+        * data-uri-to-buffer: Convert Data URI to buffer. Needs to be involved in [the setting file](#heading=h.umpkudh86lbp).
 
-data-uri-to-buffer: Convert Data URI to buffer. Need to be involved in [the setting file](#heading=h.umpkudh86lbp).
-
-Also, see this link for the reason why we need to [include there node-red-contrib-xxx packages](https://stackoverflow.com/questions/49848109/why-is-my-node-red-app-returning-404-route-error-in-ibm-cloud#49859129) rather than directory manager them with Node-RED [Palette Manager](https://nodered.org/docs/user-guide/editor/palette/manager).
+    * Also, see this link for the reason why we need to [include there node-red-contrib-xxx packages](https://stackoverflow.com/questions/49848109/why-is-my-node-red-app-returning-404-route-error-in-ibm-cloud#49859129) rather than directory manager them with Node-RED [Palette Manager](https://nodered.org/docs/user-guide/editor/palette/manager).
 
 ### Front-end related code 
 
