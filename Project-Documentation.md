@@ -564,21 +564,21 @@ can be accessed in a function node as:
 
 * Some Notes: 
 
-    *Most of these packages are kept there for historical reasons and are mostly not used now! Their details can be found on their respective npm pages. You can freely add new packages if needed.
+    * Most of these packages are kept there for historical reasons and are mostly not used now! Their details can be found on their respective npm pages. You can freely add new packages if needed.
 
     * Packages currently added:
 
         * node-red-contrib-file-buffer: Node-RED node which can change a file to a buffer;
 
-        * node-red-contrib-http-multipart: Node-RED node which can accept HTTP multipart request;
+        * node-red-contrib-http-multipart: Node-RED node which can accept HTTP multipart requests;
 
-        * node-red-contrib-pythonshell: Node-RED node which can run Python script (but we haven't found a way to use pip, so is not so useful);
+        * node-red-contrib-pythonshell: Node-RED node which can run Python script (but we haven't found a way to use pip, so it is not so useful);
 
         * node-red-node-dropbox: Enable Dropbox node, which can be used for classifier training;
 
         * node-red-contrib-cos: Add Node-RED node of IBM Cloud Object Storage, which can be used for classifier training;
 
-        * image-to-slices: Slice images to segments. Needs to be involved in [the setting file](#heading=h.umpkudh86lbp).
+        * image-to-slices: Slice images into segments. Needs to be involved in [the setting file](#heading=h.umpkudh86lbp).
 
         * canvas: The canvas package used in image-to-slices. Needs to be involved in [the setting file](#heading=h.umpkudh86lbp).
 
@@ -588,7 +588,7 @@ can be accessed in a function node as:
 
         * data-uri-to-buffer: Convert Data URI to buffer. Needs to be involved in [the setting file](#heading=h.umpkudh86lbp).
 
-    * Also, see this link for the reason why we need to [include there node-red-contrib-xxx packages](https://stackoverflow.com/questions/49848109/why-is-my-node-red-app-returning-404-route-error-in-ibm-cloud#49859129) rather than directory manager them with Node-RED [Palette Manager](https://nodered.org/docs/user-guide/editor/palette/manager).
+    * Also, see this link for the reason why we need to [include their node-red-contrib-xxx packages](https://stackoverflow.com/questions/49848109/why-is-my-node-red-app-returning-404-route-error-in-ibm-cloud#49859129) rather than directly manage them with Node-RED [Palette Manager](https://nodered.org/docs/user-guide/editor/palette/manager).
 
 ### Front-end related code 
 
@@ -606,11 +606,11 @@ Our Vue app was created by [Vue CLI](https://cli.vuejs.org/) according to [these
 
 * About: A common file you can find in Node.js app. [Here](https://docs.npmjs.com/files/package.json) is documentation from npm about what you can set in package.json. There is another file called package-lock.json which is auto-generated and [officially suggested](https://docs.npmjs.com/files/package-lock.json.html) to be kept in the repository. Some important entries are listed below:
 
-    * scripts: commands available for npm run xxx. We added && rm dist/js/*.map to remove the unnecessary .map files after building.
+    * scripts: Commands available for npm run xxx. We added && rm dist/js/*.map to remove the unnecessary .map files after building.
 
     * dependencies and devDependencies: You can add dependencies with running command npm i <package-name> at the root directory. And -D for devDependencies.
 
-    * eslintConfig: the ESLint configuration. See the official document [here](https://eslint.org/docs/user-guide/configuring#using-configuration-files-1). We add the [Airbnb code conventions](https://github.com/airbnb/javascript) constraints as well as something working with webpack module alias resolution feature (match with things in [vue.config.js](#heading=h.vqar2quz8a26))
+    * eslintConfig: The ESLint configuration. See the official document [here](https://eslint.org/docs/user-guide/configuring#using-configuration-files-1). We add the [Airbnb code conventions](https://github.com/airbnb/javascript) constraints as well as something working with webpack module alias resolution feature (match with things in [vue.config.js](#heading=h.vqar2quz8a26))
 
 #### public/index.html
 
@@ -618,7 +618,7 @@ Our Vue app was created by [Vue CLI](https://cli.vuejs.org/) according to [these
 
 #### public/favicon.ico
 
-* About: This is the icon of the website, which will be shown in the top left corner of the page tab.
+* About: This is the icon of the website, which will be shown in the top-left corner of the page tab.
 
 #### src/main.js
 
