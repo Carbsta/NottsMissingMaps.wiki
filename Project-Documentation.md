@@ -258,11 +258,11 @@ We used a simple Node-Red back-end to provide the IBM service API key to the web
 
 ![linking nodes](https://i.imgur.com/roXVgGy.png)
 
-4. Finish all of above by linking the function node to a new http response node.
+4. Finish all of the above by linking the function node to a new http response node.
 
 ![linking nodes](https://i.imgur.com/G0jMDxB.png)
 
-5. **Deploy** your nodes and you can now access "<your_node_red_web_url>/api" to view all of these data you just set.
+5. **Deploy** your nodes and you can now access "<your_node_red_web_url>/api" to view all of the data you just set.
 
 ![deploying nodes](https://i.imgur.com/n6AaYdq.png)
 
@@ -356,7 +356,7 @@ Here we show how to make it work in IntelliJ:
 
 9. Click OK.
 
-10 Run.
+10. Run.
 
 Personally, the writer of this doc met a problem where IntelliJ shows syntax errors while the program could still run. That problem was solved by setting the "language level" to 9 and then setting it back.
 
@@ -446,7 +446,7 @@ Detailed comments and descriptions about our code.
 
 ## Coding Conventions
 
-To help future developers, who want to take our project forward, get a deeper understanding of our work, we’d like to introduce some code conventions we used here:
+To help future developers who want to take our project forward to get a deeper understanding of our work, we would like to introduce some code conventions we used here:
 
 * For JavaScript, generally, we are following [the style guide from Airbnb](https://github.com/airbnb/javascript), which complies with the [ESLint](https://eslint.org/) rules.
 
