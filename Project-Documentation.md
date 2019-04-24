@@ -505,7 +505,7 @@ ls ${ARCHIVE_DIR} </td>
 
 #### manifest.yml
 
-* Purpose: Some sittings about IBM cloud services
+* Purpose: Some settings about IBM cloud services.
 
 * Some Notes:
 
@@ -515,7 +515,7 @@ ls ${ARCHIVE_DIR} </td>
 
 #### bluemix-settings.js
 
-* Purpose: The setting of Node-Red app, which plays the same role as the settings.js file in normal Node-Red app. Here is the link for [Node-RED configuration](https://nodered.org/docs/configuration).
+* Purpose: The settings of the Node-Red app, which plays the same role as the settings.js file in the normal Node-Red app. Here is the link for [Node-RED configuration](https://nodered.org/docs/configuration).
 
 * Some Notes:
 
@@ -560,7 +560,7 @@ can be accessed in a function node as:
 
 #### package.json
 
-* Purpose: Add the packaged used in the Node-RED app.
+* Purpose: Add the packages used in the Node-RED app.
 
 * Some Notes: 
 
