@@ -622,7 +622,7 @@ Our Vue app was created by [Vue CLI](https://cli.vuejs.org/) according to [these
 
 #### src/main.js
 
-* About: This is the entrance of the whole website's Javascript (including Vue) code, which imports our [App.vue](#heading=h.r38t26g3jsi3). We register Vuetify here with the help of [vuetify-loader](https://vuetifyjs.com/en/framework/a-la-carte#vuetify-loader) to reduce our building output file size. (This reduced one-third of the size for us). We also import [AsyncCompute](https://www.npmjs.com/package/vue-async-computed) which is used in [src/components/](#heading=h.22mmij7yvbtn)[ReportCard](#heading=h.22mmij7yvbtn)[.vue](#heading=h.22mmij7yvbtn).
+* About: This is the entrance of the whole website's Javascript (including Vue) code, which imports our [App.vue](#heading=h.r38t26g3jsi3). We register Vuetify here with the help of [vuetify-loader](https://vuetifyjs.com/en/framework/a-la-carte#vuetify-loader) to reduce our building output file size. (This reduced one-third of the size for us.) We also import [AsyncCompute](https://www.npmjs.com/package/vue-async-computed) which is used in [src/components/](#heading=h.22mmij7yvbtn)[ReportCard](#heading=h.22mmij7yvbtn)[.vue](#heading=h.22mmij7yvbtn).
 
 #### src/config.json
 
@@ -677,6 +677,8 @@ Our Vue app was created by [Vue CLI](https://cli.vuejs.org/) according to [these
             * previewImg: Controls the information for [ImgPreview](#heading=h.cuy5nbkzb0q2) used in the report page.
 
             * progress: The progress of the result generation process. progress.data is the actual progress. progress.max is the maximum value can be achieved, which is set upon starting generation of the result.
+            
+            * helpDialog: A boolean value indicating if the help dialog window is activated.
 
         * There is an customised option called sliceNum which has an x and y property, representing the number of slices in the corresponding axis. See [why](https://stackoverflow.com/a/45566350/9817693) we did that.
 
@@ -686,11 +688,11 @@ Our Vue app was created by [Vue CLI](https://cli.vuejs.org/) according to [these
 
         * Classes with "xs" in their name are used in [extra small](https://vuetifyjs.com/en/framework/breakpoints) conditions.
 
-        * We set the progress circular’s transition to none as we only have a short time to update the screen when doing image processing (slicing). There are more details in [src/functions/upload.js](#heading=h.3ipoc6i19jpp).
+        * We set the progress circule’s transition to none as we only have a short time to update the screen when doing image processing (slicing). There are more details in [src/functions/upload.js](#heading=h.3ipoc6i19jpp).
 
 #### src/components/DragDropBox.vue
 
-This is a .vue file of our project. You may find some general descriptions about .vue  fiel in the [src/App.vue part](#heading=h.r38t26g3jsi3) of this document.
+This is a .vue file of our project. You may find some general descriptions about .vue file in the [src/App.vue part](#heading=h.r38t26g3jsi3) of this document.
 
 * About: This is a drag-drop box component of our app used for image uploading. References used when we built this component: [1](https://serversideup.net/drag-and-drop-file-uploads-with-vuejs-and-axios/), [2](https://css-tricks.com/drag-and-drop-file-uploading/).
 
@@ -706,9 +708,9 @@ This is a .vue file of our project. You may find some general descriptions about
 
 #### src/components/ImgPreview.vue
 
-This is a .vue file of our project. You may find some general descriptions about .vue  fiel in the [src/App.vue part](#heading=h.r38t26g3jsi3) of this document.
+This is a .vue file of our project. You may find some general descriptions about .vue file in the [src/App.vue part](#heading=h.r38t26g3jsi3) of this document.
 
-* About: This file is for the image preview component on the report page. It is based on the [image-comparison](https://www.npmjs.com/package/image-comparison) package. It renders the image comparison part, while the outer popup window is rendered and controlled by the [VDialog](https://vuetifyjs.com/en/components/dialogs) in [App.vue](#heading=h.r38t26g3jsi3).
+* About: This file is for the image preview component on the report page. It is based on the [image-comparison](https://www.npmjs.com/package/image-comparison) package. It provides the comparison view for both the thumbnail in report card and the larger image preview window. It renders the image comparison part, as well as managing the resizing behaviour when the size of browser window is changed. The outer popup window is rendered and controlled by the [VDialog](https://vuetifyjs.com/en/components/dialogs) in [App.vue](#heading=h.r38t26g3jsi3).
 
 * Implementation Notes:
 
@@ -730,7 +732,7 @@ This is a .vue file of our project. You may find some general descriptions about
 
 #### src/components/ReportCard.vue
 
-This is a .vue file of our project. You may find some general descriptions about .vue  fiel in the [src/App.vue part](#heading=h.r38t26g3jsi3) of this document.
+This is a .vue file of our project. You may find some general descriptions about .vue file in the [src/App.vue part](#heading=h.r38t26g3jsi3) of this document.
 
 * About: The report cards appear on the results page, showing the images in comparison with a masked version that displays habitation confidence levels. In addition, it has a expand button to show a more detailed report of the image.
 
